@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Product Catalogue</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <style>
+    .product-card {
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      transition: transform 0.2s ease;
+      height: 100%;
+    }
+
+    .product-card:hover {
+      transform: scale(1.02);
+    }
+
+    .product-img {
+      object-fit: contain;
+      height: 200px;
+      width: 100%;
+    }
+
+    .card-description {
+      max-height: 120px;
+      overflow-y: auto;
+      font-size: 0.9rem;
+    }
+
+    .card-title {
+      font-weight: bold;
+      font-size: 1rem;
+    }
+
+    .price {
+      color: green;
+      font-weight: bold;
+    }
+
+    .category {
+      font-style: italic;
+      color: #6c757d;
+    }
+  </style>
+
+  <script>
+   let cartCount=0;
+   let cartItems = []; 
+    
+  let total = 0;
+    function loadproducts(url) {
+       document.getElementById("catalogue").innerHTML=""
+
+      fetch(url)
+        .then(function(response) {
+          return response.json();
+        })
+        .then(function(data) {
+          let container = document.getElementById("catalogue");
+
+          let row = document.createElement("div");
+          row.className = "row";
+
+          for (var item of data) {
+            let col = document.createElement("div");
+            col.className = "col-md-4 mb-4";
+
+            let div = document.createElement("div");
+            div.className = "card product-card p-2";
+
+            div.innerHTML = `
+              <img src="${item.image}" class="card-img-top product-img" alt="${item.title}">
+              <div class="card-body">
+                <p class="card-title">${item.title}</p>
+                <p class="price">$${item.price}</p>
+                <p class="category">${item.category}</p>
+                <p class="rating">${item.rating.rate}<i class="bi bi-star-fill"></i></p>
+                <p class="count">${item.rating.count}<i class="bi bi-hand-thumbs-up"></i></p>
+                <div class="card-description">${item.description}</div>
+                <button class="btn btn-danger m-2 p-2 form-control"onclick="BtnClick(${item.id})">Add to cart </button>
+              </div>
+            `;
+
+            col.appendChild(div);
+            row.appendChild(col);
+          }
+
+          container.appendChild(row);
+        });
+    }
+
+   function BtnClick(id){
+      
+    fetch(`https://fakestoreapi.com/products/${id}`)
+    .then( function(response){
+       return response.json();
+    })
+    .then(function(data){
+       cartItems.push(data);
+         cartCount++;
+         alert(`${data.title} \n Added to cart`)
+        document.getElementById("cartbutton").innerText=`[ Your cart[${cartCount}]]`
+
+    })
+ 
+
+   }
+ 
+   BtnClick(0);
+    function loadcategories(){
+        fetch(`https://fakestoreapi.com/products/categories
+`)
+        .then(function(response){
+            return response.json();
+        })
+        .then(function(data){
+            data.unshift("All")
+               for(var item of data){
+                   var option =document.createElement("option")
+                   option.text=item.toUpperCase();
+                   option.value=item;
+
+                   document.querySelector("select").appendChild(option)
+               }
+        })
+    }
+
+     function bodyload(){
+        loadproducts(`https://fakestoreapi.com/products`);
+        loadcategories();
+     }
+
+     function categoryChnage(){
+       var categoryname = document.querySelector("select").value;
+      if(categoryname =="All"){
+         loadproducts("https://fakestoreapi.com/products");
+      }else{
+
+        loadproducts(`https://fakestoreapi.com/products/category/${categoryname}`);
+      }
+
+       
+     }
+
+     function ShowCart(){
+        document.querySelector("tbody").innerHTML="";
+           for(var item of cartItems){
+           var tr = document.createElement("tr");
+           var tdTitle = document.createElement("td");
+           var tdPrice= document.createElement("td");
+            var tdPhoto= document.createElement("td");
+            var tdRemove= document.createElement("td");
+
+           
+
+            tdTitle.innerHTML= item.title;
+            tdPrice.innerHTML=item.price;
+
+            tdRemove.innerHTML=`
+            
+            <button class="btn btn-outline-danger" onclick="removeFromCart()">
+                <span class="bi bi-trash2-fill">
+
+                </span>  
+              
+              </button>
+            
+            `
+
+            var img= document.createElement("img");
+            img.width="100";
+           img.height="100";
+           img.src=item.image;
+           tdPhoto.appendChild(img);
+
+           tr.appendChild(tdTitle);
+           tr.appendChild(tdPrice);
+           tr.appendChild(tdPhoto);
+           tr.appendChild(tdRemove);
+
+           document.querySelector("tbody").appendChild(tr);
+             total += item.price;
+      }
+   document.getElementById("total-price").innerText = total.toFixed(2);
+
+     }
+
+
+     function removeFromCart(index) {
+  // Remove item from array
+  cartItems.splice(index, 1);
+
+  // Update cart count
+  cartCount = cartItems.length;
+
+  // Update cart button text
+  document.getElementById("cartbutton").innerText = `🛒 Your Cart [${cartCount}]`;
+
+  // Re-render the cart modal
+  ShowCart();
+}
+
+  </script>
+</head>
+
+<body onload="bodyload()" class="container-fluid bg-light">
+    <header class="bg-danger text-white text-center p-2">
+        <h2>fakestoreapi</h2>
+    </header>
+    <div class="row">
+         <div class="col-2">
+            <div>
+                <label>Select category</label>
+                 <div>
+                     <select onchange="categoryChnage()"  class="form-select">
+                      
+                     </select>
+                 </div>
+            </div>
+
+         </div>
+           <div class="col-8">
+                 <div class="container py-4 d-flex flex-wrap overflow-auto" style="height: 600px;">
+                              <h2 class="text-center mb-4">🛒 Product Catalogue</h2>
+
+
+                           <div id="catalogue">
+
+                           </div>
+                  </div>
+
+           </div>
+           <div class="col-2">
+<button data-bs-toggle="modal" data-bs-target="#cart" onclick="ShowCart()" class="btn btn-danger w-100 m-2 p-2" id="cartbutton">
+  🛒 Your Cart [0]
+</button>
+                   
+                  <div class="modal fade" id="cart">
+                         <div class="modal-dialog">
+                               <div class="modal-content">
+                                       <div class="modal-header">
+                                           <h3>Your Cart Items</h3>
+                                             <button data-bs-dismiss="modal" class="btn-close"></button>
+                                       </div>
+                                             <div class="modal-body">
+                                                  <table class="table table-hover">
+                                                       <thead>
+                                                          <tr>
+                                                             <th>
+                                                                 title
+                                                             </th>
+                                                               <th>price</th>
+                                                               <th>preview</th>
+                                                               <th>
+                                                                <span class="bi bi-trash-fill text-danger"></span>
+                                                               </th>
+                                                          </tr>
+                                                       </thead>
+                                                          <tbody>
+                                                              <tr>
+
+                                                              </tr>
+                                                          </tbody>
+                                       </table><div class="text-end px-3">
+    <h5>Total: $<span id="total-price">0.00</span></h5>
+  </div>
+             
+                                             </div>
+                               </div>
+                         </div>
+                     
+                  </div>
+
+           </div>
+    </div>
+
+  
+</body>
+</html>

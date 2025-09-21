@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+ 
+    <script>
+        function deleteclick(){
+           flag =confirm(" you want  record to be deleted ");
+           if(flag==true){
+            alert(" recorde deleted");
+           }else{
+            alert("not deleted");
+           }
+        }
+    </script>
+</head>
+<body><!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Output</title>
+</head>
+<body>
+  <h2>Click delete button to delete record</h2>
+  <button onclick="deleteClick()">Delete</button>
+
+  <hr>
+
+  <h3>Auto Message</h3>
+  <p id="msg1"></p>
+  <p id="msg2"></p>
+  <p><strong>Image path:</strong> <span id="imagePath"></span></p>
+  <p><a href="home.html">Home</a></p>
+
+  <hr>
+
+  <dl>
+    <dt>Username:</dt>
+    <dd><input type="text" id="username" /></dd>
+    <dd id="usererror" style="color: red;"></dd>
+  </dl>
+  <button onclick="verify()">Register</button>
+
+  <script>
+    function deleteClick() {
+      let flag = confirm("Record will be deleted");
+      if (flag=== true) {
+        alert("Deleted successfully");
+      }
+    }
+
+    // Show auto-generated messages
+    let username = "john";
+    let age = 22;
+    let msg1 = "Hello! " + username + ", you will be " + (age + 1);
+    let msg2 = `Hello! ${username}, you will be ${age + 1}`;
+    document.getElementById("msg1").textContent = msg1;
+    document.getElementById("msg2").textContent = msg2;
+
+    let path = "D:\\image\\public\\flower.jpg";
+    document.getElementById("imagePath").textContent = path;
+
+    function verify() {
+      let usernameInput = document.getElementById("username").value;
+      let usererror = document.getElementById("usererror");
+
+      if (usernameInput.trim() === "") {
+        usererror.textContent = "Username is required.";
+      } else {
+        usererror.textContent = "";
+        alert("Registered successfully!");
+      }
+    }
+  </script>
+</body>
+</html>
+
+    <h2>clck delete button to delete record</h2>
+    <button onclick="deleteclick()">Delete</button>
+    <i class="bi bi-house">house</i>
+</body>
+</html>

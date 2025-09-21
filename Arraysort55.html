@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sorting ARRay</title>
+</head>
+
+<body>
+     <h2>Sorting Category</h2>
+  <button onclick="sortAZ()">A-Z</button>
+  <button onclick="sortZA()">Z-A</button>
+
+  <ul id="productlist">
+    
+
+  </ul>
+  <script>
+
+
+let products=["Aname","Cname","Zname","Bname"];
+var list  =  document.getElementById("productlist");
+
+function displayProducts(){
+   list.innerHTML="";
+   products.forEach(product=>{
+    let li =   document.createElement("li");
+li.textContent = product; // ✅ Correct
+  list.appendChild(li);
+   });
+
+}
+       
+    function sortAZ(){
+      products.sort();
+      displayProducts();
+
+    }
+
+    function sortZA(){
+      products.sort().reverse();  
+      displayProducts();
+
+    }
+
+      displayProducts();
+</script>
+  
+</body>
+</html>

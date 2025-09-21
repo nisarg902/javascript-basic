@@ -1,0 +1,22 @@
+<script>
+    var product=  {
+        "Name":"",
+        "Price":"",
+        "Qty":"",
+        "Total":function(){
+
+            return this.Price *this.Qty;
+
+        },
+        "print":function(){
+
+              document.write (`Name=${this.Name}<br>Price = {this.Price}<br> Qty${this.Qty}<br> Total=${this.Total}`);
+        }
+
+        
+    }
+    product.Name=prompt("ENETR product name")
+        product.price= parseFloat(prompt("ENETR product price"));
+        product.Qty=parseInt(prompt("ENETR product qty"));
+        product.print();
+</script>

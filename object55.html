@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+           function getclick(){
+
+             document.getElementById("detailscontainer").style.display="block"
+           fetch('./object55.json')
+            .then(function(response){
+                return response.json();
+            })
+            .then(function(data){
+                document.getElementById("lblName").innerHTML=data.name;
+                document.getElementById("lblprice").innerHTML=data.price;
+                document.getElementById ("lblstock").innerHTML=data.stock;
+            })
+           }
+    </script>
+</head>
+<body>
+      <div>
+        <button onclick="getclick()">get product</button>
+      </div>
+      <div id="detailscontainer" style="display: none;">
+          <dl>
+            <dt>Name</dt>
+          <dd id="lblName"></dd>
+          <dt>price</dt>
+          <dd id="lblprice"></dd>
+          <dt>Stock</dt>
+          <dd id="lblstock"></dd>
+          </dl>
+      </div>
+</body>
+</html>

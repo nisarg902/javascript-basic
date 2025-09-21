@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Product Categories</title>
+
+  <script>
+    function bodyload() {
+      fetch("MENU58.json")
+        .then(function(response) {
+          return response.json();
+        })
+        .then(function(data) {
+          for (var item of data) {
+            var dt = document.createElement("dt");
+            dt.innerText = item.category;
+
+            var optgroup= document.createElement("optgroup");
+            optgroup.label =item.category;
+             document.getElementById("lstselect").appendChild(optgroup);
+
+            var dd = document.createElement("dd");
+            var ul = document.createElement("ul");
+
+            for (var product of item.products) {
+              var li = document.createElement("li");
+              li.innerText = product;
+              ul.appendChild(li);
+
+              var option =document.createElement("option");
+              option.text = product;
+              option.text = product;
+
+              optgroup.appendChild(option);
+            }
+
+            dd.appendChild(ul);
+
+    
+            document.getElementById("lstcategory").appendChild(dt);
+            document.getElementById("lstcategory").appendChild(dd);
+          }
+        })
+        
+    }
+  </script>
+</head>
+
+<body onload="bodyload()">
+  <h3>Hello EVERYONE</h3>
+  <dl id="lstcategory">
+ 
+  </dl>
+  <select id="lstselct">
+     
+  </select>
+</body>
+</html>

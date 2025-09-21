@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Nisarg Wanve - Portfolio</title>
+
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+
+  <style>
+  
+   
+  
+    dt, dd {
+      margin: 10px 0;
+    }
+
+    dd {
+      background-color: cadetblue;
+      color: white;
+      padding: 5px 10px;
+      border-radius: 5px;
+    }
+
+    dt {
+      background-color: chartreuse;
+      padding: 5px 10px;
+      border-radius: 5px;
+    }
+  </style>
+</head>
+<body>
+
+
+    
+
+    
+
+    <div class="card container-fluid w-25 ">
+      
+      <button data-bs-toggle="modal" data-bs-target="#register " class="btn btn-primary">Launch Form</button>
+   
+
+    <!-- Modal -->
+    <div class="modal fade" id="register">
+      <div class="modal-dialog">
+        <div class="modal-content">
+
+          <div class="modal-header">
+            <h4 class="modal-title">Register New User</h4>
+            <button class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+
+          <div class="modal-body p-3">
+            <div class="mb-3">
+              <label class="form-label">Username</label>
+              <input type="text" id="userName" class="form-control">
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Password</label>
+              <input type="text" id="userPassword" class="form-control">
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Date of Birth</label>
+              <input type="datetime-local" id="dob" class="form-control">
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Age</label>
+              <input type="number" id="age" class="form-control">
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Email</label>
+              <input type="email" id="userEmail" class="form-control">
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Website URL</label>
+              <input type="url" id="weburl" class="form-control">
+            </div>
+            <div class="mb-3">
+              <label class="form-label">City</label>
+              <select class="form-select" id="usercity">
+                <option>Delhi</option>
+                <option>Bangalore</option>
+                <option>Hyderabad</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Gender</label>
+              <select class="form-select" id="usergender">
+                <option>Male</option>
+                <option>Female</option>
+                <option>Other</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="modal-footer px-3 pb-3">
+            <button onclick="registerClick()" id="forregister" class="btn btn-primary">Save</button>
+            <button class="btn btn-danger" id="cancelbtn" data-bs-dismiss="modal">Cancel</button>
+          </div>
+
+        </div>
+      </div>
+    </div>
+ </div>
+    <!-- Display Registered User Details -->
+    <div class="container mt-4 w-100" id="userDetails" style="display: none;">
+      <div class="card shadow p-4">
+        <h3 class="text-white bg-primary p-2 rounded w-50 mb-4">Registration Details</h3>
+        <dl class="row">
+          <dt class="col-sm-3">Name</dt>
+          <dd class="col-sm-9" id="lblName"></dd>
+          <dt class="col-sm-3">Password</dt>
+          <dd class="col-sm-9" id="lblpassword"></dd>
+          <dt class="col-sm-3">Date of Birth</dt>
+          <dd class="col-sm-9" id="lbldob"></dd>
+          <dt class="col-sm-3">Age</dt>
+          <dd class="col-sm-9" id="lblage"></dd>
+          <dt class="col-sm-3">Email</dt>
+          <dd class="col-sm-9" id="lblEmail"></dd>
+          <dt class="col-sm-3">Website</dt>
+          <dd class="col-sm-9" id="lblweburl"></dd>
+          <dt class="col-sm-3">City</dt>
+          <dd class="col-sm-9" id="lblcity"></dd>
+          <dt class="col-sm-3">Gender</dt>
+          <dd class="col-sm-9" id="lblgender"></dd>
+        </dl>
+        <div class="text-end mt-3">
+          <button data-bs-toggle="modal" data-bs-target="#register" onclick="chnagebtnName()" class="btn btn-link">Edit</button>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- BOOTSTRAP JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q"
+    crossorigin="anonymous"></script>
+
+  <!-- CUSTOM SCRIPT -->
+  <script>
+    function Search() {
+      var topics = document.getElementsByTagName("li");
+      var searchString = document.getElementById("textsearch").value.toLowerCase();
+
+      for (var topic of topics) {
+        topic.style.display = topic.textContent.toLowerCase().includes(searchString)
+          ? "list-item" : "none";
+      }
+    }
+
+    function verifypassword() {
+      var password = document.getElementById("textpassword").value;
+      var lblmsg = document.getElementById("lblname");
+
+      var regEXp = /(?=.*[A-Z])\w{4,15}/;
+      if (password.match(regEXp)) {
+        lblmsg.innerHTML = "✅ Strong password";
+        lblmsg.style.color = "green";
+      } else if (password.length == 0) {
+        lblmsg.innerHTML = "❌ Type password";
+        lblmsg.style.color = "red";
+      } else if (password.length < 4) {
+        lblmsg.innerHTML = "⚠️ Poor password (too short)";
+        lblmsg.style.color = "orange";
+      }
+    }
+
+    function registerClick() {
+      document.getElementById("userDetails").style.display = "block";
+
+      document.getElementById("lblName").innerHTML = document.getElementById("userName").value;
+      document.getElementById("lblpassword").innerHTML = document.getElementById("userPassword").value;
+      document.getElementById("lbldob").innerHTML = document.getElementById("dob").value;
+      document.getElementById("lblage").innerHTML = document.getElementById("age").value;
+      document.getElementById("lblEmail").innerHTML = document.getElementById("userEmail").value;
+      document.getElementById("lblweburl").innerHTML = document.getElementById("weburl").value;
+      document.getElementById("lblcity").innerHTML = document.getElementById("usercity").value;
+      document.getElementById("lblgender").innerHTML = document.getElementById("usergender").value;
+    }
+
+    function chnagebtnName() {
+      document.getElementById("forregister").innerHTML = "Update";
+      document.getElementById("cancelbtn").style.display = "none";
+    }
+  </script>
+
+</body>
+</html>

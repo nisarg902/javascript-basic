@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+
+    <script>
+    function bodyload(){
+      
+        var categoris = ["All","MOBILES","laptop","Bikes"];
+
+        for(var item of categoris){
+
+         var option   =document.createElement("option");
+           
+         option.text =item;
+
+         option.value=item ;
+
+          document.querySelector("select").appendChild(option);
+        }
+
+    }       
+
+    </script>
+</head>
+<body onload="bodyload()">
+
+    <h2>Hello  EVERYONE</h2>
+
+    <div>
+
+
+        <select>
+          
+               
+        </select>
+    </div>
+    
+</body>
+</html>

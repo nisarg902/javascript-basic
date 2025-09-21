@@ -1,0 +1,32 @@
+[
+  {
+    "Name": "Organic Apple",
+    "Price": "₹120/kg",
+    "weight": "1kg",
+    "Description": "Fresh organic apples from Kashmir.",
+    "offer": "10% off",
+    "rating": "4.5★",
+    "stock": "In stock",
+    "Photo": "https://images.unsplash.com/photo-1567306226416-28f0efdc88ce" 
+  },
+  {
+    "Name": "Almonds (Badam)",
+    "Price": "₹850/kg",
+    "weight": "500g",
+    "Description": "Premium quality almonds.",
+    "offer": "15% off",
+    "rating": "4.8★",
+    "stock": "Only 10 left",
+    "Photo": "https://images.unsplash.com/photo-1601004890684-d8cbf643f5f2"
+  },
+  {
+    "Name": "Sunflower Oil",
+    "Price": "₹130/litre",
+    "weight": "1 litre",
+    "Description": "Cold-pressed sunflower oil.",
+    "offer": "₹20 off",
+    "rating": "4.2★",
+    "stock": "In stock",
+    "Photo": "https://images.unsplash.com/photo-1627308595229-7830a5c91f9f"
+  }
+]
